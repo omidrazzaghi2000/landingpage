@@ -2812,9 +2812,9 @@
                 if (document.getElementById('aoc-offer-price')) document.getElementById('aoc-offer-price').innerHTML = `<s>${priceStr}</s> ${discount ? ' (' + percentTxt + ')' : ''} ${discountedPrice.toLocaleString('fa-IR')} تومان`;
                 if (document.getElementById('aoc-offer-final-price')) document.getElementById('aoc-offer-final-price').innerHTML = `${discountedPrice.toLocaleString('fa-IR')} تومان`;
                 if (document.getElementById('aoc-pricing-old')) document.getElementById('aoc-pricing-old').innerHTML = 'قیمت اصلی: ' + `<s>${priceStr}</s>` + `<span style="background-color:red;color:white;text-decoration: none;">${discount ? ' (' + percentTxt + ')' : ''}</span>`;
-                if (document.getElementById('aoc-pricing-main')) document.getElementById('aoc-pricing-main').innerHTML = discountedPrice.toLocaleString('fa-IR');
+                if (document.getElementById('aoc-pricing-main')) document.getElementById('aoc-pricing-main').innerHTML = discountedPrice.toLocaleString('fa-IR') + ' <small style="font-size:0.4em;font-weight:600">تومان</small>';
                 const btn = document.getElementById('cta-btn-dynamic');
-                if (btn) btn.innerHTML = `دریافت هنر قهرمانان - ${discountedPrice.toLocaleString('fa-IR')}`;
+                if (btn) btn.innerHTML = `دریافت هنر قهرمانان - ${discountedPrice.toLocaleString('fa-IR')} تومان`;
             });
     }
     setAocPricesFromApi();
