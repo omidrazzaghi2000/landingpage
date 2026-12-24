@@ -8,8 +8,8 @@
     <!-- <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap"
         rel="stylesheet"> -->
-    <link rel="stylesheet" href="index.css?v=20261224">
-    <link rel="preconnect" href="https://ahmadrezafs.arvanvod.ir" crossorigin>
+    <link rel="stylesheet" href="index.css?v=20261224d">
+    <link rel="preconnect" href="https://ahmadrezafs.arvanvod.ir">
     <link rel="preload" as="image" href="./assets/images/hero-poster.webp" fetchpriority="high">
     <link href="https://framerusercontent.com/images/WaE9y1q8u84RBhVkrUOim42h24I.png" rel="icon">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -169,29 +169,24 @@
     <section class="video-hero" id="home">
         <div class="hv-ambient" aria-hidden="true"></div>
 
-        <!-- 12 min 16:9 talk. Nothing is placed over the picture: controls and copy sit below it. -->
-        <div class="hv-player is-teaser is-muted" id="hero-video" data-duration="725.6"
-            data-src="https://ahmadrezafs.arvanvod.ir/nLVv6zvEp5/NOYZ2VZjbp/h_,240_400,360_800,480_1500,720_2500,1080_4500,k.mp4.list/master.m3u8">
-            <div class="hv-stage">
+        <!-- 12 min 16:9 talk, shown uncropped. The page copy sits below it. -->
+        <div class="hv-player is-muted" id="hero-video"
+            data-src="https://ahmadrezafs.arvanvod.ir/nLVv6zvEp5/NOYZ2VZjbp/h_{q}k.mp4">
+            <div class="hv-stage" role="button" tabindex="0" aria-label="پخش با صدا">
                 <video poster="./assets/images/hero-poster.webp" width="1920" height="1080" muted playsinline
-                    preload="none" aria-label="ویدیوی معرفی هنر قهرمانان"></video>
-                <span class="hv-big-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                    preload="none"></video>
+                <canvas class="hv-freeze" aria-hidden="true"></canvas>
                 <span class="hv-spinner" aria-hidden="true"></span>
             </div>
-            <div class="hv-bar" dir="ltr">
-                <input class="hv-seek" type="range" min="0" max="725.6" step="0.1" value="0" aria-label="زمان ویدیو">
-                <button type="button" class="hv-btn hv-play" aria-label="پخش">
-                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-                </button>
-                <span class="hv-time">۰:۰۰ / ۱۲:۰۵</span>
+            <div class="hv-controls" dir="ltr">
                 <button type="button" class="hv-btn hv-sound" aria-label="پخش با صدا">
                     <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9zM21 9.4 19.6 8 17.5 10.1 15.4 8 14 9.4l2.1 2.1L14 13.6 15.4 15l2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z"/></svg>
                     <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9zM16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
-                    <span class="hv-sound-text" dir="rtl">پخش با صدا</span>
                 </button>
-                <button type="button" class="hv-btn hv-fs" aria-label="تمام‌صفحه">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14H3v7h7v-2H5zM3 10h2V5h5V3H3zM19 19h-5v2h7v-7h-2zM14 3v2h5v5h2V3z"/></svg>
+                <button type="button" class="hv-btn hv-pause" aria-label="توقف ویدیو">
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span class="hv-pause-text">توقف ویدیو</span>
                 </button>
             </div>
         </div>
@@ -208,7 +203,7 @@
             <a href="#pricing" class="cta-button" style="font-family: 'EstedadBold';">شروع تمرین</a>
         </div>
     </section>
-    <script src="./assets/js/hero-video.js?v=20261224"></script>
+    <script src="./assets/js/hero-video.js?v=20261224d"></script>
 
     
 
@@ -1180,7 +1175,7 @@
           article.className = 'video-card';
 
           article.innerHTML = `
-            <video class="grid-video" playsinline preload="none" poster="${videoData.thumbnail}" muted >
+            <video class="grid-video" playsinline preload="none" data-poster="${videoData.thumbnail}" muted >
               <source data-src="${videoData.videoUrl}" type="video/mp4">
             </video>
             <button class="play-toggle" type="button" aria-label="Play">
@@ -1225,6 +1220,17 @@
         // Initialize video functionality after cards are created
         const cards = Array.from(section.querySelectorAll('.video-card'));
         const videos = Array.from(section.querySelectorAll('video'));
+        // The covers are ~0.5 MB each and share a host with the hero video, so
+        // they wait until the visitor gets near this section.
+        const posterObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            target.poster = target.dataset.poster;
+            observer.unobserve(target);
+          });
+        }, { rootMargin: '800px 0px' });
+        videos.forEach(v => posterObserver.observe(v));
+
         const audioToggleButtons = Array.from(section.querySelectorAll('.mobile-audio-toggle'));
 
         // Helper: load src from data-src once

@@ -1,114 +1,108 @@
-/* Hero video: HLS streaming, muted autoplay, controls that sit under the picture. */
+/* Hero video: muted autoplay, quality picked per visitor, a pause and a sound button.
+ *
+ * Plays ArvanCloud's per-quality MP4s instead of its HLS playlist: that playlist's 6 s segments
+ * do not start on keyframes, so every quality change leaves a hole and hls.js re-requests the
+ * same segments in a loop. The MP4s have their index up front, so they start after one request.
+ */
 (function () {
   const root = document.getElementById('hero-video');
   if (!root) return;
 
-  const HLS_LIB = './assets/js/hls.light-1.5.20.min.js';
-  const src = root.dataset.src;
+  // [height, average kbit/s, file name part], lowest first
+  const QUALITIES = [
+    [240, 470, '240_400'],
+    [360, 900, '360_800'],
+    [480, 1610, '480_1500'],
+    [720, 2690, '720_2500'],
+    [1080, 4870, '1080_4500']
+  ];
   const video = root.querySelector('video');
   const stage = root.querySelector('.hv-stage');
-  const playBtn = root.querySelector('.hv-play');
+  const freeze = root.querySelector('.hv-freeze');
+  const pauseBtn = root.querySelector('.hv-pause');
   const soundBtn = root.querySelector('.hv-sound');
-  const fsBtn = root.querySelector('.hv-fs');
-  const seek = root.querySelector('.hv-seek');
-  const timeEl = root.querySelector('.hv-time');
+  const pauseText = root.querySelector('.hv-pause-text');
 
-  let hls = null;
-  let attaching = null;       // promise while/after the stream is attached
+  let level = -1;             // index in QUALITIES, -1 until something is loaded
+  let openedAt = 0;           // when the current file was opened from its start
+  let measured = 0;           // best download rate seen, kbit/s
   let withSound = false;      // the visitor has asked to actually watch
   let autoPaused = false;     // paused by us because the hero left the screen
   let userPaused = false;
-  let seeking = false;
   let visible = true;
-  let resumeAt = -1;          // where to pick up again after a lost connection
+  let lastTime = 0;
+  let resume = null;          // reloads where a lost connection left off
 
-  // effectiveType is not used: it reports "2g" on fast but high-latency links.
-  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const conn = navigator.connection || {};
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canAutoplay = !saveData && !reducedMotion;
+  const canAutoplay = !conn.saveData && !reducedMotion;
 
-  // ---------- Stream ----------
-  function loadScript(url) {
-    return new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = url;
-      s.onload = resolve;
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
+  // ---------- Quality ----------
+  // Smallest quality that still looks sharp at the size shown.
+  function levelForSize() {
+    const px = stage.clientHeight * Math.min(window.devicePixelRatio || 1, 2) * 0.9;
+    const i = QUALITIES.findIndex((q) => q[0] >= px);
+    return i < 0 ? QUALITIES.length - 1 : i;
   }
 
-  function reset() {
-    resumeAt = video.currentTime || -1;
-    video.pause();
-    if (hls) hls.destroy();
-    hls = null;
-    attaching = null;
-    root.classList.remove('is-loading');
+  function firstLevel() {
+    // The browser's own estimate is rough, so it only nudges the starting point.
+    const guess = /2g|3g/.test(conn.effectiveType || '') ? 1 : conn.downlink >= 5 ? 3 : 2;
+    return Math.min(guess, levelForSize());
   }
 
-  async function attachStream() {
-    // Safari / iOS play HLS natively and adapt on their own. Chrome also claims
-    // native support, but hls.js picks quality better there.
-    const isSafari = typeof video.webkitSetPresentationMode === 'function';
-    const nativeHls = video.canPlayType('application/vnd.apple.mpegurl');
-    if (isSafari && nativeHls) {
-      video.src = src;
-      return;
+  function levelForWatching() {
+    if (!measured) return level < 0 ? firstLevel() : level;
+    let i = levelForSize();
+    while (i > 0 && QUALITIES[i][1] * 1.3 > measured) i--;
+    return i;
+  }
+
+  function load(i, at) {
+    // Hold the current frame on screen while the other file opens.
+    if (video.readyState >= 2 && at > 0) {
+      freeze.width = video.videoWidth;
+      freeze.height = video.videoHeight;
+      freeze.getContext('2d').drawImage(video, 0, 0);
+      root.classList.add('is-switching');
     }
-    if (!window.Hls) await loadScript(HLS_LIB);
-    if (!window.Hls.isSupported()) {
-      video.src = src;
-      return;
-    }
-
-    let recovered = false;
-    hls = new window.Hls({
-      capLevelToPlayerSize: true,       // never fetch more pixels than are shown
-      abrEwmaDefaultEstimate: 1000000,  // first segment at 360p for a quick start, then adapt
-      startPosition: resumeAt,
-      maxBufferLength: 20,
-      maxMaxBufferLength: 40,
-      backBufferLength: 30
-    });
-    hls.on(window.Hls.Events.ERROR, (_, data) => {
-      if (!data.fatal) return;
-      if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR && !recovered) {
-        recovered = true;
-        hls.recoverMediaError();
-        return;
-      }
-      reset(); // the next tap on play attaches again
-      render();
-    });
-    hls.loadSource(src);
-    hls.attachMedia(video);
+    level = i;
+    openedAt = at > 0 ? 0 : performance.now();
+    video.src = root.dataset.src.replace('{q}', QUALITIES[i][2]);
+    if (at > 0) video.addEventListener('loadedmetadata', () => { video.currentTime = at; }, { once: true });
   }
 
-  function attach() {
-    if (!attaching) {
-      attaching = attachStream().catch((err) => {
-        attaching = null;
-        throw err;
-      });
-    }
-    return attaching;
+  // Download rate, from how fast the buffer grows after opening a file from its start.
+  // Browsers stop fetching once enough is buffered, so the best reading is the true one.
+  function measure() {
+    const b = video.buffered;
+    if (!openedAt || b.length !== 1 || b.start(0) > 0.5) return;
+    const rate = (b.end(0) * QUALITIES[level][1]) / ((performance.now() - openedAt) / 1000);
+    measured = Math.max(measured, rate);
+  }
+  video.addEventListener('progress', measure);
+
+  // Stuck for a few seconds: carry on from the same moment in a lighter file.
+  let stallTimer = 0;
+  function watchStall() {
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(() => {
+      if (video.paused || video.readyState >= 3 || video.readyState < 1 || level < 1) return;
+      const at = video.currentTime;
+      measured = Math.min(measured || Infinity, QUALITIES[level][1]);
+      load(Math.min(level - 1, 1), at); // straight to 360p, then 240p
+      play();
+    }, 4000);
   }
 
-  async function play() {
+  // ---------- Playback ----------
+  function play() {
     autoPaused = false;
     userPaused = false;
-    // Called before any await so Safari still sees the visitor's tap.
-    const ready = attach();
-    if (video.currentSrc || video.src) {
-      return video.play().catch(render);
-    }
-    try {
-      await ready;
-      await video.play();
-    } catch (e) {
-      render();
-    }
+    if (level < 0 && resume) resume();
+    else if (level < 0) load(firstLevel(), 0);
+    resume = null;
+    return video.play().catch(render);
   }
 
   function pause() {
@@ -120,88 +114,65 @@
   function startWithSound() {
     withSound = true;
     video.muted = false;
-    if (video.currentTime > 0) video.currentTime = 0;
+    // Restarting anyway, so this is the moment to move to the right quality.
+    const best = levelForWatching();
+    if (best !== level) load(best, 0);
+    else if (video.currentTime > 0) video.currentTime = 0;
     play();
     render();
   }
 
   function togglePlay() {
-    if (!withSound) return startWithSound();
     if (video.paused) play(); else pause();
   }
 
   // ---------- UI ----------
-  const fa = (n, pad) => n.toLocaleString('fa-IR', { minimumIntegerDigits: pad || 1, useGrouping: false });
-  const clock = (s) => fa(Math.floor(s / 60)) + ':' + fa(Math.floor(s % 60), 2);
-
   function render() {
-    root.classList.toggle('is-paused', video.paused && !autoPaused);
-    root.classList.toggle('is-teaser', !withSound);
+    const paused = video.paused && !autoPaused;
+    const label = paused ? 'پخش ویدیو' : 'توقف ویدیو';
+    root.classList.toggle('is-paused', paused);
+    pauseBtn.setAttribute('aria-label', label);
+    pauseText.textContent = label;
     root.classList.toggle('is-muted', video.muted);
-    playBtn.setAttribute('aria-label', video.paused ? 'پخش' : 'توقف');
     soundBtn.setAttribute('aria-label', !withSound ? 'پخش با صدا' : video.muted ? 'وصل صدا' : 'قطع صدا');
+    stage.setAttribute('aria-label', withSound ? label : 'پخش با صدا');
   }
 
-  function renderTime(at) {
-    const total = isFinite(video.duration) && video.duration > 0 ? video.duration : Number(root.dataset.duration);
-    const now = typeof at === 'number' ? at : video.currentTime;
-    seek.max = total;
-    if (!seeking) seek.value = now;
-    seek.style.setProperty('--p', (now / total) * 100 + '%');
-    timeEl.textContent = clock(now) + ' / ' + clock(total);
-    seek.setAttribute('aria-valuetext', clock(now) + ' از ' + clock(total));
-  }
-
-  stage.addEventListener('click', togglePlay);
-
-  playBtn.addEventListener('click', () => {
-    if (video.paused) {
-      if (withSound) play(); else startWithSound();
-    } else {
-      pause();
-    }
-  });
-
+  pauseBtn.addEventListener('click', togglePlay);
   soundBtn.addEventListener('click', () => {
-    if (!withSound) return startWithSound();
-    video.muted = !video.muted;
+    if (withSound) video.muted = !video.muted; else startWithSound();
   });
 
-  seek.addEventListener('input', () => {
-    seeking = true;
-    renderTime(Number(seek.value));
-  });
-  seek.addEventListener('change', () => {
-    seeking = false;
-    const to = Number(seek.value);
-    attach().then(() => {
-      if (video.readyState > 0) video.currentTime = to;
-      else video.addEventListener('loadedmetadata', () => { video.currentTime = to; }, { once: true });
-    }).catch(render);
+  // The picture itself turns the sound on; after that it pauses and plays.
+  function onStage() {
+    if (withSound) togglePlay(); else startWithSound();
+  }
+  stage.addEventListener('click', onStage);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    onStage();
   });
 
-  fsBtn.addEventListener('click', () => {
-    if (document.fullscreenElement || document.webkitFullscreenElement) {
-      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      return;
-    }
-    if (!withSound) startWithSound();
-    const request = root.requestFullscreen || root.webkitRequestFullscreen;
-    if (request) {
-      Promise.resolve(request.call(root))
-        .then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'))
-        .catch(() => {});
-    } else if (video.webkitEnterFullscreen) {
-      // iPhone only lets the video element itself go fullscreen.
-      if (video.readyState > 0) video.webkitEnterFullscreen();
-      else video.addEventListener('loadedmetadata', () => video.webkitEnterFullscreen(), { once: true });
-    }
+  ['play', 'pause', 'ended', 'volumechange'].forEach((e) => video.addEventListener(e, render));
+  video.addEventListener('timeupdate', () => { if (video.currentTime > 0) lastTime = video.currentTime; });
+  video.addEventListener('waiting', () => { root.classList.add('is-loading'); watchStall(); });
+  ['playing', 'canplay', 'pause', 'error'].forEach((e) => video.addEventListener(e, () => {
+    clearTimeout(stallTimer);
+    root.classList.remove('is-loading');
+  }));
+  ['playing', 'seeked', 'error'].forEach((e) => video.addEventListener(e, () => {
+    if (video.readyState >= 2 || e === 'error') root.classList.remove('is-switching');
+  }));
+  video.addEventListener('error', () => {
+    // Connection lost: the next tap on play reloads from the same moment.
+    const at = lastTime;
+    const i = level;
+    video.pause();
+    level = -1;
+    resume = () => load(i, at);
+    render();
   });
-
-  ['play', 'pause', 'volumechange', 'ended'].forEach((e) => video.addEventListener(e, render));
-  ['timeupdate', 'durationchange', 'seeked'].forEach((e) => video.addEventListener(e, () => { if (!seeking) renderTime(); }));
-  video.addEventListener('waiting', () => root.classList.add('is-loading'));
-  ['playing', 'canplay', 'pause', 'error'].forEach((e) => video.addEventListener(e, () => root.classList.remove('is-loading')));
 
   // ---------- Pause off-screen, resume on return ----------
   function syncVisibility() {
@@ -211,7 +182,7 @@
       video.pause();
     } else if (show && autoPaused) {
       play();
-    } else if (show && !attaching && !userPaused && canAutoplay) {
+    } else if (show && level < 0 && !resume && !userPaused && canAutoplay) {
       play();
     }
   }
@@ -243,5 +214,4 @@
   document.addEventListener('DOMContentLoaded', queueSync);
 
   render();
-  renderTime(0);
 })();

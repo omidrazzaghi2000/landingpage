@@ -583,7 +583,6 @@
   .video-hero {
       --hv-gutter: 76px;   /* keeps the side timeline off the picture */
       --hv-top: 20px;
-      --hv-bar: 64px;
       position: relative;
       padding: var(--hv-top) var(--hv-gutter) 72px;
       overflow: hidden;
@@ -606,10 +605,11 @@
       pointer-events: none;
   }
 
-  /* As large as the screen allows while the whole 16:9 frame and its bar stay visible */
+  /* As large as the screen allows while the whole 16:9 frame stays visible */
   .hv-player {
-      width: min(100%, calc((100vh - var(--hv-top) - var(--hv-bar) - 12px) * 16 / 9));
-      width: min(100%, calc((100svh - var(--hv-top) - var(--hv-bar) - 12px) * 16 / 9));
+      position: relative;
+      width: min(100%, calc((100vh - var(--hv-top) - 20px) * 16 / 9));
+      width: min(100%, calc((100svh - var(--hv-top) - 20px) * 16 / 9));
       margin: 0 auto;
       border-radius: 20px;
       overflow: hidden;
@@ -625,6 +625,18 @@
       -webkit-tap-highlight-color: transparent;
   }
 
+  .hv-freeze {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      visibility: hidden;
+      pointer-events: none;
+  }
+
+  .hv-player.is-switching .hv-freeze { visibility: visible; }
+
   .hv-stage video {
       display: block;
       width: 100%;
@@ -632,7 +644,6 @@
       object-fit: contain;
   }
 
-  .hv-big-play,
   .hv-spinner {
       position: absolute;
       inset: 0;
@@ -643,20 +654,6 @@
       transition: opacity 0.25s ease;
   }
 
-  .hv-big-play {
-      width: clamp(60px, 7vw, 92px);
-      height: clamp(60px, 7vw, 92px);
-      display: grid;
-      place-items: center;
-      background: var(--primary-gradient);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  }
-
-  .hv-big-play svg {
-      width: 48%;
-      fill: #000;
-  }
-
   .hv-spinner {
       width: 48px;
       height: 48px;
@@ -665,142 +662,59 @@
       animation: hv-spin 0.9s linear infinite;
   }
 
-  .hv-player.is-paused .hv-big-play { opacity: 1; }
   .hv-player.is-loading:not(.is-paused) .hv-spinner { opacity: 1; }
 
   @keyframes hv-spin { to { transform: rotate(360deg); } }
 
-  .hv-bar {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      height: var(--hv-bar);
-      padding: 8px 14px 0;
-      color: #fff;
+  .hv-stage:focus-visible {
+      outline: 2px solid #60efff;
+      outline-offset: -2px;
   }
 
-  .hv-seek {
-      --p: 0%;
+  .hv-controls {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 16px;
-      margin: 0;
-      background: transparent;
-      cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-      touch-action: none;
-  }
-
-  .hv-seek::-webkit-slider-runnable-track {
-      height: 4px;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, #00ff87, #60efff) 0 / var(--p) 100% no-repeat rgba(255, 255, 255, 0.18);
-  }
-
-  .hv-seek::-moz-range-track {
-      height: 4px;
-      background: linear-gradient(90deg, #00ff87, #60efff) 0 / var(--p) 100% no-repeat rgba(255, 255, 255, 0.18);
-  }
-
-  .hv-seek::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
-      margin-top: -5px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
-  }
-
-  .hv-seek::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border: 0;
-      border-radius: 50%;
-      background: #fff;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      gap: 8px;
   }
 
   .hv-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       min-width: 44px;
       height: 44px;
       padding: 0;
       border: 0;
       border-radius: 22px;
-      background: transparent;
-      color: inherit;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-family: 'EstedadRegular';
+      font-size: 0.95rem;
+      line-height: 1;
       cursor: pointer;
       transition: background 0.2s ease;
   }
 
-  .hv-btn svg {
-      width: 24px;
-      height: 24px;
-      flex: none;
-      fill: currentColor;
-  }
+  .hv-pause { padding: 0 20px; }
 
-  .hv-btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .hv-btn:hover { background: #000; }
 
-  .hv-btn:focus-visible,
-  .hv-seek:focus-visible {
+  .hv-btn:focus-visible {
       outline: 2px solid #60efff;
       outline-offset: 2px;
   }
 
-  .hv-time {
-      margin-right: auto;
-      font-family: 'EstedadRegular';
-      font-size: 0.9rem;
-      line-height: 1;
-      white-space: nowrap;
-      color: #cfd6d8;
-      font-variant-numeric: tabular-nums;
+  .hv-btn svg {
+      display: none;
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
   }
 
-  .hv-player.is-paused .i-pause,
-  .hv-player:not(.is-paused) .i-play,
-  .hv-player.is-muted .i-sound,
-  .hv-player:not(.is-muted) .i-muted,
-  .hv-player:not(.is-teaser) .hv-sound-text { display: none; }
-
-  /* Until sound is on, the sound button is the main invitation */
-  .hv-player.is-teaser .hv-sound {
-      padding: 0 18px 0 14px;
-      background: var(--primary-gradient);
-      color: #000;
-  }
-
-  .hv-sound-text {
-      font-family: 'EstedadBold';
-      font-size: 0.95rem;
-      line-height: 1;
-      white-space: nowrap;
-  }
-
-  .hv-player:fullscreen {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      border-radius: 0;
-      background: #000;
-  }
-
-  .hv-player:fullscreen .hv-stage {
-      flex: 1;
-      min-height: 0;
-      aspect-ratio: auto;
-  }
-
-  .hv-player:fullscreen .hv-bar { flex: none; }
+  .hv-player.is-muted .i-muted,
+  .hv-player:not(.is-muted) .i-sound { display: block; }
 
   @media (max-width: 1024px) {
       .video-hero {
@@ -821,13 +735,29 @@
       }
   }
 
-  @media (max-width: 400px) {
-      .hv-bar { gap: 2px; padding-inline: 6px; }
-      .hv-time { font-size: 0.78rem; letter-spacing: 0; }
-      .hv-player.is-teaser .hv-sound { padding: 0 14px 0 10px; }
+  /* Small pictures: icons stacked in the corner leave the video's own captions clear */
+  @media (max-width: 768px) {
+      .hv-controls {
+          right: 8px;
+          bottom: 8px;
+          flex-direction: column;
+      }
+
+      .hv-btn {
+          min-width: 0;
+          width: 40px;
+          height: 40px;
+          padding: 0;
+          background: rgba(0, 0, 0, 0.6);
+      }
+
+      .hv-pause-text { display: none; }
+
+      .hv-player:not(.is-paused) .hv-pause .i-pause,
+      .hv-player.is-paused .hv-pause .i-play { display: block; }
   }
 
-  /* Phones held sideways: give the picture the height, the bar can sit below the fold */
+  /* Phones held sideways: give the picture the full height */
   @media (max-height: 500px) and (orientation: landscape) {
       .video-hero { padding-inline: 24px; }
 
