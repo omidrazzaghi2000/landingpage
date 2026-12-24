@@ -401,41 +401,47 @@
     font-family: 'TitrBold';
     font-style: bold;
     font-weight: 700;
-    src: url('./assets/fonts/Titr/TitrPlusBoldLine.ttf');
+    src: url('./assets/fonts/web/titr-bold-line.woff2') format('woff2');
+    font-display: swap;
   }
 
   @font-face {
     font-family: 'TitrMedium';
     font-style: normal;
     font-weight: 500;
-    src: url('./assets/fonts/Titr/TitrPlusBoldLine.ttf');
+    src: url('./assets/fonts/web/titr-bold-line.woff2') format('woff2');
+    font-display: swap;
   }
 
   @font-face {
     font-family: 'TitrNormal';
     font-style: normal;
     font-weight: 300;
-    src: url('./assets/fonts/Titr/Digi\ Titr\ Plus\ Bold\ Rectangle.ttf');
+    src: url('./assets/fonts/web/titr-bold-rectangle.woff2') format('woff2');
+    font-display: swap;
   }
 
   @font-face {
     font-family: 'EstedadRegular';
     font-style: normal;
     font-weight: 300;
-    src: url('./assets/fonts/Estedad/Estedad-FD-Regular.ttf');
+    src: url('./assets/fonts/web/estedad-fd-regular.woff2') format('woff2');
+    font-display: swap;
   }
 
   @font-face {
     font-family: 'EstedadBold';
     font-style: bold;
     font-weight: 700;
-    src: url('./assets/fonts/Estedad/Estedad-FD-Bold.ttf');
+    src: url('./assets/fonts/web/estedad-fd-bold.woff2') format('woff2');
+    font-display: swap;
   }
   @font-face {
     font-family: 'EstedadBlack';
     font-style: bold;
     font-weight: 900;
-    src: url('./assets/fonts/Estedad/Estedad-Black.ttf');
+    src: url('./assets/fonts/web/estedad-black.woff2') format('woff2');
+    font-display: swap;
   }
 
   * {
@@ -1914,6 +1920,7 @@
 
   .solution-section.image{
     width: 50vw;
+    height: auto;
   }
   
   .solution-features {
@@ -3156,6 +3163,7 @@
 .aoc-offer-image img{
     
     width: 33vw;
+    height: auto;
   }
 
 /* حالت دسکتاپ: فاصله دور جعبه و عرض بیشتر */
