@@ -8,7 +8,9 @@
     <!-- <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap"
         rel="stylesheet"> -->
-    <link rel="stylesheet" href="index.css?v=20261007">
+    <link rel="stylesheet" href="index.css?v=20261224">
+    <link rel="preconnect" href="https://ahmadrezafs.arvanvod.ir" crossorigin>
+    <link rel="preload" as="image" href="./assets/images/hero-poster.webp" fetchpriority="high">
     <link href="https://framerusercontent.com/images/WaE9y1q8u84RBhVkrUOim42h24I.png" rel="icon">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -163,40 +165,50 @@
         </button>
 
     </div>
-    <!-- Hero Video Background Section -->
-    <section class="hero-slider" id="home">
-        <!-- Right-side Scroll Timeline -->
+    <!-- Hero Video Section -->
+    <section class="video-hero" id="home">
+        <div class="hv-ambient" aria-hidden="true"></div>
 
-        <div class="slider-container">
-            <!-- <img  class="slide slide-1 active" src="https://ahmadrezafs.arvanvod.ir/Okn5BO4ZQ6/z8Gl06QkYM/origin_hkYpEUvori9VLzvL6MG214HHlIFV7qZMzF1NtuWo.mp4" alt="Video 1"
-            style="object-fit: contain; width: 20%;height:75%">
-            <img class="slide slide-2" src="https://ahmadrezafs.arvanvod.ir/Okn5BO4ZQ6/qrVJ7GJABM/origin_EYfA5RjVIGoIuSCgeJ2wZx8zr1SyQEztYrlSWzHW.mp4" alt="Video 2"
-            style="object-fit: contain; width: 20%;height:75%">
-            <img class="slide slide-3" src="https://ahmadrezafs.arvanvod.ir/Okn5BO4ZQ6/qrVJ7GJABM/origin_EYfA5RjVIGoIuSCgeJ2wZx8zr1SyQEztYrlSWzHW.mp4" alt="Video 3"
-            style="object-fit: contain; width: 20%;height:75%"> -->
-            <img class="slide slide-1 active" src="./assets/images/slide-1-min.png">
-            <img class="slide slide-2" src="./assets/images/slide-2.jpg">
-            <img class="slide slide-3" src="./assets/images/slide-3.jpg">
+        <!-- 12 min 16:9 talk. Nothing is placed over the picture: controls and copy sit below it. -->
+        <div class="hv-player is-teaser is-muted" id="hero-video" data-duration="725.6"
+            data-src="https://ahmadrezafs.arvanvod.ir/nLVv6zvEp5/NOYZ2VZjbp/h_,240_400,360_800,480_1500,720_2500,1080_4500,k.mp4.list/master.m3u8">
+            <div class="hv-stage">
+                <video poster="./assets/images/hero-poster.webp" width="1920" height="1080" muted playsinline
+                    preload="none" aria-label="ویدیوی معرفی هنر قهرمانان"></video>
+                <span class="hv-big-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span class="hv-spinner" aria-hidden="true"></span>
+            </div>
+            <div class="hv-bar" dir="ltr">
+                <input class="hv-seek" type="range" min="0" max="725.6" step="0.1" value="0" aria-label="زمان ویدیو">
+                <button type="button" class="hv-btn hv-play" aria-label="پخش">
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                </button>
+                <span class="hv-time">۰:۰۰ / ۱۲:۰۵</span>
+                <button type="button" class="hv-btn hv-sound" aria-label="پخش با صدا">
+                    <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9zM21 9.4 19.6 8 17.5 10.1 15.4 8 14 9.4l2.1 2.1L14 13.6 15.4 15l2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z"/></svg>
+                    <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9zM16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+                    <span class="hv-sound-text" dir="rtl">پخش با صدا</span>
+                </button>
+                <button type="button" class="hv-btn hv-fs" aria-label="تمام‌صفحه">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14H3v7h7v-2H5zM3 10h2V5h5V3H3zM19 19h-5v2h7v-7h-2zM14 3v2h5v5h2V3z"/></svg>
+                </button>
+            </div>
         </div>
 
-        <div class="hero-content" style="text-align: center;">
+        <div class="hero-content">
             <p class="hero-subtitle" style="font-family: 'EstedadRegular';margin-bottom: 0px;">پدرها و مادرهای کودکان ۷ سال تا ۱۵ سال ...</p>
             <p class="hero-subtitle" style="font-family: 'EstedadRegular';">چگونه به فرزندتان مهارت‌های فردی را آموزش بدهید که درهای فوتبال حرفه‌ای را به رویش باز کند</p>
             <h1 class="hero-title" style="font-family: 'TitrBold';">هنر قهرمانان</h1>
             <p class="hero-subtitle" style="font-family: 'EstedadRegular';">سیستم آموزش حرفه‌ای فوتبال</p>
-            <p class="hero-description" style="font-family: 'EstedadRegular';"">
+            <p class="hero-description" style="font-family: 'EstedadRegular';">
                 روش سیستماتیک آموزشی که استعدادهای فردی را توسعه می‌دهد و همان چیزی را که استعدادیاب‌ها در بازیکنان جوان می‌جویند، ایجاد می‌کند. 
                 بازی فرزندتان را با تکنیک‌های حرفه‌ای مورد استفاده قهرمانان، متحول کنید.
             </p>
-            <a href=" #pricing" class="cta-button" style="font-family: 'EstedadBold';"">شروع تمرین</a>
-        </div>
-
-        <div class=" slider-nav">
-            <div class="slider-dot active" onclick="currentSlide(1)"></div>
-            <div class="slider-dot" onclick="currentSlide(2)"></div>
-            <div class="slider-dot" onclick="currentSlide(3)"></div>
+            <a href="#pricing" class="cta-button" style="font-family: 'EstedadBold';">شروع تمرین</a>
         </div>
     </section>
+    <script src="./assets/js/hero-video.js?v=20261224"></script>
 
     
 
@@ -1731,12 +1743,7 @@
                 y: 0,
                 duration: 0.8,
                 ease: "back.out(1.7)"
-            }, "-=0.5")
-            .to('.slider-nav', {
-                opacity: 1,
-                duration: 0.8,
-                ease: "power3.out"
-            }, "-=0.3");
+            }, "-=0.5");
 
         // Coach Introduction Section Animations
         gsap.timeline({
@@ -2223,99 +2230,6 @@
             update(0);
         })();
 
-        // Slider functionality
-        let currentSlideIndex = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.slider-dot');
-
-        function showSlide(index) {
-            slides.forEach((slide, i) => {
-                const video = slide.querySelector('video');
-                slide.classList.toggle('active', i === index);
-
-                if (i === index) {
-                    // Play the active video
-                    if (video) {
-                        video.currentTime = 0; // Reset to beginning
-                        video.play().catch(e => console.log('Video play failed:', e));
-                    }
-                } else {
-                    // Pause other videos
-                    if (video) {
-                        video.pause();
-                    }
-                }
-            });
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
-            });
-        }
-
-        function nextSlide() {
-            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
-            showSlide(currentSlideIndex);
-        }
-
-        function currentSlide(index) {
-            currentSlideIndex = index - 1;
-            showSlide(currentSlideIndex);
-        }
-
-        // Initialize video elements
-        function initializeVideos() {
-            const videos = document.querySelectorAll('.slide video');
-            videos.forEach((video, index) => {
-                // Ensure videos are muted and set up properly
-                video.muted = true;
-                video.loop = true;
-                video.playsInline = true;
-
-                // Handle video end event for seamless looping
-                video.addEventListener('ended', function () {
-                    this.currentTime = 0;
-                    this.play().catch(e => console.log('Video restart failed:', e));
-                });
-
-                // Preload videos for smooth transitions
-                video.preload = 'metadata';
-            });
-
-            // Start the first video
-            if (videos[0]) {
-                videos[0].play().catch(e => console.log('Initial video play failed:', e));
-            }
-        }
-
-        // Helper function to set video URLs
-        function setVideoUrls(videoUrls) {
-            const videos = document.querySelectorAll('.slide video source');
-            videoUrls.forEach((url, index) => {
-                if (videos[index] && url) {
-                    videos[index].src = url;
-                    // Reload the video element to pick up the new source
-                    videos[index].parentElement.load();
-                }
-            });
-        }
-
-        // Initialize videos when page loads
-        // initializeVideos();
-
-        // TODO: Add your video URLs here
-        // Example usage:
-        setVideoUrls([
-            // 'https://ahmadrezafs.arvanvod.ir/Okn5BO4ZQ6/z8Gl06QkYM/origin_hkYpEUvori9VLzvL6MG214HHlIFV7qZMzF1NtuWo.mp4',
-            // 'https://ahmadrezafs.arvanvod.ir/Okn5BO4ZQ6/qrVJ7GJABM/origin_EYfA5RjVIGoIuSCgeJ2wZx8zr1SyQEztYrlSWzHW.mp4',
-            // 'https://ahmadrezafs.arvanvod.ir/Okn5BO4ZQ6/qrVJ7GJABM/origin_EYfA5RjVIGoIuSCgeJ2wZx8zr1SyQEztYrlSWzHW.mp4'
-        ]);
-
-        // Auto-advance slides with GSAP (increased duration for videos)
-        gsap.to({}, {
-            duration: 8, // Increased to 8 seconds to allow videos to play longer
-            repeat: -1,
-            onRepeat: nextSlide
-        });
-
         // Video functionality with GSAP animation
         function playVideo() {
             const videoWrapper = document.querySelector('.video-wrapper');
@@ -2514,18 +2428,6 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeWhatsAppModal();
-        });
-
-        // Scroll-triggered animations for hero parallax
-        gsap.to('.hero-slider', {
-            yPercent: -50,
-            ease: "none",
-            scrollTrigger: {
-                trigger: '.hero-slider',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true
-            }
         });
 
         // Floating elements animation
