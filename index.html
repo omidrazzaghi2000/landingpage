@@ -8,14 +8,12 @@
     <!-- <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap"
         rel="stylesheet"> -->
-    <link rel="stylesheet" href="index.css?v=20261007">
-    <link href="https://framerusercontent.com/images/WaE9y1q8u84RBhVkrUOim42h24I.png" rel="icon">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> -->
-    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
-    <script src="https://unpkg.com/fflate@0.8.2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+    <link rel="preload" as="image" href="./assets/images/web/slide-1.webp" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/web/estedad-fd-regular.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/web/titr-bold-line.woff2" crossorigin>
+    <link rel="stylesheet" href="index.css?v=20261225">
+    <link rel="preconnect" href="https://api.persianball.ir" crossorigin>
+    <link href="./assets/images/favicon.png" rel="icon">
     <style>
       /* Customer video grid play/pause overlay */
       .video-grid .video-card {
@@ -174,9 +172,9 @@
             style="object-fit: contain; width: 20%;height:75%">
             <img class="slide slide-3" src="https://ahmadrezafs.arvanvod.ir/Okn5BO4ZQ6/qrVJ7GJABM/origin_EYfA5RjVIGoIuSCgeJ2wZx8zr1SyQEztYrlSWzHW.mp4" alt="Video 3"
             style="object-fit: contain; width: 20%;height:75%"> -->
-            <img class="slide slide-1 active" src="./assets/images/slide-1-min.png">
-            <img class="slide slide-2" src="./assets/images/slide-2.jpg">
-            <img class="slide slide-3" src="./assets/images/slide-3.jpg">
+            <img class="slide slide-1 active" src="./assets/images/web/slide-1.webp" width="1919" height="1077" alt="" fetchpriority="high">
+            <img class="slide slide-2" src="./assets/images/web/slide-2.webp" width="1467" height="1467" alt="" fetchpriority="low" decoding="async">
+            <img class="slide slide-3" src="./assets/images/web/slide-3.webp" width="1620" height="793" alt="" fetchpriority="low" decoding="async">
         </div>
 
         <div class="hero-content" style="text-align: center;">
@@ -263,7 +261,7 @@
             <div class="coach-image-wrapper">
                 <div class="coach-image-glow"></div>
                 <div class="coach-image-frame">
-                    <img src="./assets/images/person.png" alt="احمدرضا فلسفی" class="coach-image">
+                    <img src="./assets/images/web/person.webp" width="800" height="855" loading="lazy" decoding="async" alt="احمدرضا فلسفی" class="coach-image">
                     <div class="coach-image-border"></div>
                 </div>
             </div>
@@ -311,7 +309,7 @@
 
     <!-- Solution Section -->
     <section class="solution-section section" id="solution">
-        <img class="solution-section image" src="./assets/images/aoc_5_farsi.png">
+        <img class="solution-section image" src="./assets/images/web/aoc_5_farsi.webp" width="1200" height="1171" alt="سیستم هنر قهرمانان" loading="lazy" decoding="async">
         <h2 class="section-title">راه‌حل ما: سیستم هنر قهرمانان</h2>
         <p style="text-align: center; color: #b0b0b0; font-size: 1.3rem; margin-bottom: 4rem; max-width: 800px; margin-left: auto; margin-right: auto; opacity: 0; transform: translateY(30px);"
             class="solution-desc">
@@ -355,7 +353,7 @@
                 
                 <div class="timeline-item">
                     <div class="module-image-container">
-                        <img src="./assets/images/module-1.png" alt="ماژول ۱ - هنر فیک با بدن" class="module-image">
+                        <img src="./assets/images/web/module-1.webp" width="700" height="683" loading="lazy" decoding="async" alt="ماژول ۱ - هنر فیک با بدن" class="module-image">
                     </div>
                     <div class="timeline-content">
                         <div class="module-number">ماژول ۱</div>
@@ -405,7 +403,7 @@
 
                 <div class="timeline-item">
                     <div class="module-image-container">
-                        <img src="./assets/images/module-2.png" alt="ماژول ۲ - هنر حرکت" class="module-image">
+                        <img src="./assets/images/web/module-2.webp" width="1000" height="976" loading="lazy" decoding="async" alt="ماژول ۲ - هنر حرکت" class="module-image">
                     </div>
                     <div class="timeline-content">
                         <div class="module-number">ماژول ۲</div>
@@ -464,7 +462,7 @@
 
                 <div class="timeline-item">
                     <div class="module-image-container">
-                        <img src="./assets/images/module-3.png" alt="ماژول ۳ - هنر استپ‌اورها" class="module-image">
+                        <img src="./assets/images/web/module-3.webp" width="1000" height="976" loading="lazy" decoding="async" alt="ماژول ۳ - هنر استپ‌اورها" class="module-image">
                     </div>
                     <div class="timeline-content">
                         <div class="module-number">ماژول ۳</div>
@@ -503,7 +501,7 @@
 
                 <div class="timeline-item">
                     <div class="module-image-container">
-                        <img src="./assets/images/module-4.png" alt="ماژول ۴ - هنر خلاقیت" class="module-image">
+                        <img src="./assets/images/web/module-4.webp" width="1000" height="976" loading="lazy" decoding="async" alt="ماژول ۴ - هنر خلاقیت" class="module-image">
                     </div>
                     <div class="timeline-content">
                         <div class="module-number">ماژول ۴</div>
@@ -584,7 +582,7 @@
 
                 <div class="timeline-item">
                     <div class="module-image-container">
-                        <img src="./assets/images/module-5.png" alt="ماژول ۵ - هنر سبک V" class="module-image">
+                        <img src="./assets/images/web/module-5.webp" width="1000" height="976" loading="lazy" decoding="async" alt="ماژول ۵ - هنر سبک V" class="module-image">
                     </div>
                     <div class="timeline-content">
                         <div class="module-number">ماژول ۵</div>
@@ -773,7 +771,7 @@
                 <div class="tweets-track">
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/tw7.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw7.jpg" width="713" height="1280" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -787,7 +785,7 @@
 
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/tw1.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw1.jpg" width="1080" height="447" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -800,7 +798,7 @@
                     </article>
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/tw8.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw8.jpg" width="1080" height="335" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -814,7 +812,7 @@
                     <!-- real items -->
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/t2.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/t2.jpg" width="1080" height="327" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Germany" aria-label="Germany">
                                 <img src="https://flagsapi.com/DE/shiny/64.png" alt="Germany flag">
                             </span> -->
@@ -826,7 +824,7 @@
                     </article>
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/t4.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/t4.jpg" width="1080" height="284" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -839,7 +837,7 @@
                     </article>
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/t1.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/t1.jpg" width="997" height="229" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="United Kingdom" aria-label="United Kingdom">
                                 <img src="https://flagcdn.com/w24/gb.png" alt="United Kingdom flag">
                             </span> -->
@@ -853,7 +851,7 @@
                     <!-- duplicated for seamless loop -->
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/t3.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/t3.jpg" width="1080" height="300" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Germany" aria-label="Germany">
                                 <img src="https://flagcdn.com/w24/de.png" alt="Germany flag">
                             </span> -->
@@ -866,7 +864,7 @@
                     </article>
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/t5.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/t5.jpg" width="1080" height="298" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -879,7 +877,7 @@
                     </article>
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/tw2.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw2.jpg" width="1080" height="207" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -892,7 +890,7 @@
                     </article>
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/tw9.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw9.jpg" width="1080" height="255" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -906,7 +904,7 @@
                     
                     <article class="tweet-card" aria-label="Tweet">
                         <div class="tweet-image-wrap">
-                            <img src="./assets/images/tw10.jpg" alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw10.jpg" width="1080" height="327" loading="lazy" decoding="async" alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -921,7 +919,7 @@
                     
                     <article style="display: flex;justify-content: center;align-items: center;" class="tweet-card" aria-label="Tweet">
                         <div >
-                            <img src="./assets/images/tw3.jpg"  alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw3.jpg" width="455" height="166" loading="lazy" decoding="async"  alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -930,7 +928,7 @@
                     </article>
                     <article style="display: flex;justify-content: center;align-items: center;" class="tweet-card" aria-label="Tweet">
                         <div >
-                            <img src="./assets/images/tw4.jpg"  alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw4.jpg" width="448" height="128" loading="lazy" decoding="async"  alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -939,7 +937,7 @@
                     </article>
                     <article style="display: flex;justify-content: center;align-items: center;" class="tweet-card" aria-label="Tweet">
                         <div >
-                            <img src="./assets/images/tw5.jpg"  alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw5.jpg" width="418" height="117" loading="lazy" decoding="async"  alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -948,7 +946,7 @@
                     </article>
                     <article style="display: flex;justify-content: center;align-items: center;" class="tweet-card" aria-label="Tweet">
                         <div >
-                            <img src="./assets/images/tw6.jpg"  alt="اسکرین‌شات توییت" class="tweet-image">
+                            <img src="./assets/images/tw6.jpg" width="441" height="169" loading="lazy" decoding="async"  alt="اسکرین‌شات توییت" class="tweet-image">
                             <!-- <span class="tweet-country" title="Spain" aria-label="Spain">
                                 <img src="https://flagcdn.com/w24/es.png" alt="Spain flag">
                             </span> -->
@@ -1006,7 +1004,7 @@
         <section class="aoc-special-offer-section" id="app">
             <div class="aoc-offer-box">
               <div class="aoc-offer-image" style="display: flex;justify-content: center;">
-                <img  src="https://api.persianball.ir/media/images/293fdd4425bd4b1cb3fefa047c6fac8e.png" alt="Art of Champions" />
+                <img src="./assets/images/web/aoc_5_farsi.webp" width="1200" height="1171" loading="lazy" decoding="async" alt="Art of Champions" />
               </div>
               <div class="aoc-offer-price-chip">
                 <span id="aoc-offer-price">---</span>
@@ -1098,16 +1096,16 @@
                                 <div class="ma-viewport">
                                     <div class="ma-track">
                                         <div class="ma-slide active" data-index="0">
-                                            <img src="./assets/images/app-slider-1.png" alt="صفحه خانه اپلیکیشن">
+                                            <img src="./assets/images/web/app-slider-1.webp" width="720" height="1566" loading="lazy" decoding="async" alt="صفحه خانه اپلیکیشن">
                                         </div>
                                         <div class="ma-slide" data-index="1">
-                                            <img src="./assets/images/app-slider-2.png" alt="لیست تمرین‌ها">
+                                            <img src="./assets/images/web/app-slider-2.webp" width="720" height="1566" loading="lazy" decoding="async" alt="لیست تمرین‌ها">
                                         </div>
                                         <div class="ma-slide" data-index="2">
-                                            <img src="./assets/images/app-slider-3.png" alt="جزئیات تمرین">
+                                            <img src="./assets/images/web/app-slider-3.webp" width="720" height="1566" loading="lazy" decoding="async" alt="جزئیات تمرین">
                                         </div>
                                         <div class="ma-slide" data-index="3">
-                                            <img src="./assets/images/app-slider-4.png" alt="جزئیات تمرین">
+                                            <img src="./assets/images/web/app-slider-4.webp" width="720" height="1566" loading="lazy" decoding="async" alt="جزئیات تمرین">
                                         </div>
                                     </div>
                                 </div>
@@ -1119,10 +1117,10 @@
                 </div>
 
                 <div class="app-screens-grid" aria-hidden="true">
-                    <div class="app-card tilt-1"><img src="./assets/images/map-1.jpg" alt="نمونه اسکرین ۱"></div>
-                    <div class="app-card tilt-2"><img src="./assets/images/map-2.jpg" alt="نمونه اسکرین ۲"></div>
-                    <div class="app-card tilt-3"><img src="./assets/images/program-1.jpg" alt="نمونه اسکرین ۳"></div>
-                    <div class="app-card tilt-4"><img src="./assets/images/program-2.jpg" alt="نمونه اسکرین ۴"></div>
+                    <div class="app-card tilt-1"><img src="./assets/images/web/map-1.webp" width="600" height="1010" loading="lazy" decoding="async" alt="نمونه اسکرین ۱"></div>
+                    <div class="app-card tilt-2"><img src="./assets/images/web/map-2.webp" width="600" height="1000" loading="lazy" decoding="async" alt="نمونه اسکرین ۲"></div>
+                    <div class="app-card tilt-3"><img src="./assets/images/web/program-1.webp" width="600" height="1013" loading="lazy" decoding="async" alt="نمونه اسکرین ۳"></div>
+                    <div class="app-card tilt-4"><img src="./assets/images/web/program-2.webp" width="600" height="969" loading="lazy" decoding="async" alt="نمونه اسکرین ۴"></div>
                 </div>
             </div>
 
@@ -1168,7 +1166,7 @@
           article.className = 'video-card';
 
           article.innerHTML = `
-            <video class="grid-video" playsinline preload="none" poster="${videoData.thumbnail}" muted >
+            <video class="grid-video" playsinline preload="none" data-poster="${videoData.poster || videoData.thumbnail}" muted >
               <source data-src="${videoData.videoUrl}" type="video/mp4">
             </video>
             <button class="play-toggle" type="button" aria-label="Play">
@@ -1303,7 +1301,7 @@
               title: (card.querySelector('.video-meta h3')||{}).innerText||'',
               description: (card.querySelector('.video-meta p')||{}).innerText||'',
               videoUrl: source ? (source.getAttribute('data-src')||source.getAttribute('src')) : '',
-              thumbnail: v.getAttribute('poster')
+              thumbnail: v.getAttribute('poster') || v.dataset.poster
             };
           }
           openModal(info);
@@ -1321,6 +1319,16 @@
           v.addEventListener('play', () => { card.classList.add('is-playing'); btn?.setAttribute('aria-label', 'Pause'); });
           v.addEventListener('pause', () => { card.classList.remove('is-playing'); btn?.setAttribute('aria-label', 'Play'); });
         });
+
+        // Posters load only when the grid is about to scroll into view
+        const posterObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.poster = entry.target.dataset.poster;
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: '800px 0px' });
+        videos.forEach(v => posterObserver.observe(v));
 
         // Lazy-load when cards become visible
         const cardObserver = new IntersectionObserver(entries => {
@@ -1500,9 +1508,9 @@
         </div>
     </footer>
 
+    <script src="./assets/js/gsap-3.12.2.min.js"></script>
+    <script src="./assets/js/ScrollTrigger-3.12.2.min.js"></script>
     <script>
-
-
         // Initialize GSAP and ScrollTrigger
         gsap.registerPlugin(ScrollTrigger);
 
@@ -2203,6 +2211,18 @@
             updateActive(0);
         })();
 
+        // Tweets move in a marquee: once the section is close, load all of them,
+        // including the ones still waiting outside the screen edge.
+        (function loadTweetsTogether(){
+            const section = document.getElementById('tweets');
+            if (!section) return;
+            new IntersectionObserver((entries, observer) => {
+                if (!entries.some(e => e.isIntersecting)) return;
+                section.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+                observer.disconnect();
+            }, { rootMargin: '1200px 0px' }).observe(section);
+        })();
+
         // Mobile app carousel controls
         (function initMobileAppCarousel(){
             const track = document.querySelector('.ma-track');
@@ -2692,9 +2712,8 @@
         })();
     </script>
 <script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+    // Analytics must never compete with the page itself: load it once everything is ready.
+    const FIREBASE = "https://www.gstatic.com/firebasejs/12.3.0/";
     // TODO: Add SDKs for Firebase products that you want to use
     // https://firebase.google.com/docs/web/setup#available-libraries
   
@@ -2710,9 +2729,20 @@
       measurementId: "G-8SB7WBKF3J"
     };
   
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+    async function startAnalytics() {
+      try {
+        const [{ initializeApp }, { getAnalytics }] = await Promise.all([
+          import(FIREBASE + "firebase-app.js"),
+          import(FIREBASE + "firebase-analytics.js")
+        ]);
+        getAnalytics(initializeApp(firebaseConfig));
+      } catch (e) {
+        console.warn("Analytics unavailable", e);
+      }
+    }
+    const whenIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+    if (document.readyState === "complete") whenIdle(startAnalytics);
+    else window.addEventListener("load", () => whenIdle(startAnalytics), { once: true });
   </script>
     <script>
     // == MODAL LOGIC == //  (کد انتهای اسکریپت اصلی)
@@ -2780,7 +2810,7 @@
               title: (card.querySelector('.video-meta h3')||{}).innerText||'',
               description: (card.querySelector('.video-meta p')||{}).innerText||'',
               videoUrl: source ? (source.getAttribute('data-src')||source.getAttribute('src')) : '',
-              thumbnail: v.getAttribute('poster')
+              thumbnail: v.getAttribute('poster') || v.dataset.poster
             };
           }
           openModal(info);
