@@ -192,16 +192,19 @@
   }, { threshold: 0.25 }).observe(stage);
   document.addEventListener('visibilitychange', syncVisibility);
 
-  // ---------- Keep the floating buy button off the player ----------
+  // ---------- Keep the floating buy button off the player and the hero button ----------
+  const covered = [root, document.querySelector('.vh-cta')].filter(Boolean);
   const buyBtn = document.getElementsByClassName('floating-purchase-btn'); // parsed later in the page
   let ticking = false;
   function syncBuyButton() {
     ticking = false;
     if (!buyBtn[0]) return;
-    const p = root.getBoundingClientRect();
     const left = buyBtn[0].offsetLeft;
     const top = buyBtn[0].offsetTop;
-    const overlaps = p.left < left + buyBtn[0].offsetWidth && p.bottom > top && p.top < top + buyBtn[0].offsetHeight;
+    const overlaps = covered.some((el) => {
+      const p = el.getBoundingClientRect();
+      return p.left < left + buyBtn[0].offsetWidth && p.bottom > top && p.top < top + buyBtn[0].offsetHeight;
+    });
     buyBtn[0].classList.toggle('is-tucked', overlaps);
   }
   function queueSync() {

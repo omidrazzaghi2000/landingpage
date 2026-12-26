@@ -10,8 +10,8 @@
         rel="stylesheet"> -->
     <link rel="preload" as="image" href="./assets/images/hero-poster.webp" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/web/estedad-fd-regular.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/web/titr-bold-line.woff2" crossorigin>
-    <link rel="stylesheet" href="index.css?v=20261226">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/web/estedad-fd-bold.woff2" crossorigin>
+    <link rel="stylesheet" href="index.css?v=20261227">
     <link rel="preconnect" href="https://ahmadrezafs.arvanvod.ir">
     <link rel="preconnect" href="https://api.persianball.ir" crossorigin>
     <link href="./assets/images/favicon.png" rel="icon">
@@ -164,9 +164,11 @@
     </div>
     <!-- Hero Video Section -->
     <section class="video-hero" id="home">
-        <div class="hv-ambient" aria-hidden="true"></div>
+        <p class="vh-eyebrow">پدرها و مادرهای کودکان ۷ تا ۱۵ سال ...</p>
+        <h1 class="vh-title">چگونه به فرزندتان مهارت‌های فردی را آموزش بدهید که درهای <span>فوتبال حرفه‌ای</span> را به رویش باز کند</h1>
+        <p class="vh-lead">روش سیستماتیک آموزشی که استعدادهای فردی را توسعه می‌دهد و همان چیزی را که استعدادیاب‌ها در بازیکنان جوان می‌جویند، ایجاد می‌کند.</p>
 
-        <!-- 12 min 16:9 talk, shown uncropped. The page copy sits below it. -->
+        <!-- 12 min 16:9 talk, shown uncropped -->
         <div class="hv-player is-muted" id="hero-video"
             data-src="https://ahmadrezafs.arvanvod.ir/nLVv6zvEp5/NOYZ2VZjbp/h_{q}k.mp4">
             <div class="hv-stage" role="button" tabindex="0" aria-label="پخش با صدا">
@@ -188,19 +190,9 @@
             </div>
         </div>
 
-        <div class="hero-content">
-            <p class="hero-subtitle" style="font-family: 'EstedadRegular';margin-bottom: 0px;">پدرها و مادرهای کودکان ۷ سال تا ۱۵ سال ...</p>
-            <p class="hero-subtitle" style="font-family: 'EstedadRegular';">چگونه به فرزندتان مهارت‌های فردی را آموزش بدهید که درهای فوتبال حرفه‌ای را به رویش باز کند</p>
-            <h1 class="hero-title" style="font-family: 'TitrBold';">هنر قهرمانان</h1>
-            <p class="hero-subtitle" style="font-family: 'EstedadRegular';">سیستم آموزش حرفه‌ای فوتبال</p>
-            <p class="hero-description" style="font-family: 'EstedadRegular';">
-                روش سیستماتیک آموزشی که استعدادهای فردی را توسعه می‌دهد و همان چیزی را که استعدادیاب‌ها در بازیکنان جوان می‌جویند، ایجاد می‌کند. 
-                بازی فرزندتان را با تکنیک‌های حرفه‌ای مورد استفاده قهرمانان، متحول کنید.
-            </p>
-            <a href="#pricing" class="cta-button" style="font-family: 'EstedadBold';">شروع تمرین</a>
-        </div>
+        <a href="#pricing" class="vh-cta">شروع تمرین</a>
     </section>
-    <script src="./assets/js/hero-video.js?v=20261226"></script>
+    <script src="./assets/js/hero-video.js?v=20261227"></script>
 
     
 
@@ -1722,24 +1714,6 @@
                 stagger: 0.1,
                 ease: "power3.out"
             }, "-=0.5")
-            .to('.hero-title', {
-                opacity: 1,
-                y: 0,
-                duration: 1.5,
-                ease: "power4.out"
-            }, "-=0.3")
-            .to('.hero-subtitle', {
-                opacity: 1,
-                y: 0,
-                duration: 1.2,
-                ease: "power3.out"
-            }, "-=1")
-            .to('.hero-description', {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                ease: "power3.out"
-            }, "-=0.8")
             .to('.cta-button', {
                 opacity: 1,
                 y: 0,
